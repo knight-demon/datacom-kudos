@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Kudos · Team recognition</title>
+  <link rel="icon" href="/static/art/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" type="module"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.3 4.9a5.9 5.9 0 0 0-8.3 0 5.9 5.9 0 0 0-8.3 8.3l8.3 8.1 8.3-8.1a5.9 5.9 0 0 0 0-8.3Z"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 5v5h-5m5-1A8.5 8.5 0 1 0 20 16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Zm-3 10 2 2 4-5"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/" aria-label="Kudos home"><img src="/static/art/logo.svg" alt="">kudos</a>
+      <div id="user-tools" hidden>
+        <button id="moderation-link" class="btn plain" hidden>
+          <svg aria-hidden="true"><use href="#i-shield"/></svg><span>Moderation</span>
+        </button>
+        <details class="account">
+          <summary><img class="avatar" id="profile-photo" alt=""><span id="profile-name"></span>
+            <svg aria-hidden="true"><use href="#i-down"/></svg>
+          </summary>
+          <div class="popup">
+            <p id="profile-role"></p>
+            <button id="logout"><svg aria-hidden="true"><use href="#i-out"/></svg>Sign out</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="startup" role="status">Opening Kudos…</p>
+    <section id="signin" hidden aria-label="Sign in">
+      <div class="login-art">
+        <img src="/static/art/hero.svg" alt="">
+        <h1>Make someone's day.</h1>
+        <p>Share a thank-you with the people you work with.</p>
+      </div>
+      <div class="login-panel">
+        <h2>Welcome to Kudos</h2>
+        <div id="demo" hidden>
+          <p>Explore the demo as an employee or an administrator.</p>
+          <button class="btn dark" data-role="employee">Continue as employee <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="btn secondary" data-role="admin">Continue as administrator <svg aria-hidden="true"><use href="#i-shield"/></svg></button>
+        </div>
+        <form id="login" hidden>
+          <p>Sign in with your employee account.</p>
+          <label for="email">Work email</label>
+          <input id="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+          <button class="btn dark">Sign in <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+        <p class="error" id="login-error" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="dashboard" hidden aria-label="Dashboard">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Who made your <span>day?</span></h1>
+          <p>Give a shout-out to a teammate who made a difference.</p>
+          <button id="compose" class="btn dark"><svg aria-hidden="true"><use href="#i-plus"/></svg>Give kudos</button>
+        </div>
+        <img class="hero-art" src="/static/art/hero.svg" alt="">
+      </div>
+      <section class="wall" aria-labelledby="wall-title">
+        <div class="toolbar">
+          <div class="heading-row">
+            <h2 id="wall-title">Kudos wall</h2>
+            <button id="refresh" class="icon-btn" title="Refresh feed" aria-label="Refresh feed">
+              <svg aria-hidden="true"><use href="#i-refresh"/></svg>
+            </button>
+          </div>
+          <div id="filters" role="group" aria-label="Filter kudos">
+            <button data-scope="all" aria-pressed="true">Everyone</button>
+            <button data-scope="received" aria-pressed="false">Received</button>
+            <button data-scope="sent" aria-pressed="false">Sent</button>
+          </div>
+          <button class="btn secondary compact" id="back-wall" hidden>Back to wall</button>
+        </div>
+        <div id="feed"></div>
+        <p id="feed-status" role="status"></p>
+        <button id="more" class="btn secondary" hidden>Load more <svg aria-hidden="true"><use href="#i-down"/></svg></button>
+      </section>
+    </section>
+  </main>
+
+  <template id="card-template">
+    <article class="card">
+      <div class="card-top">
+        <img class="avatar recipient" alt="">
+        <div class="who"><h3></h3><p></p></div>
+        <img class="sticker" alt="">
+      </div>
+      <p class="message"></p>
+      <p class="reason" hidden></p>
+      <footer>
+        <img class="avatar sender" alt="">
+        <div class="from"><span></span><time></time></div>
+        <button class="like"><svg aria-hidden="true"><use href="#i-heart"/></svg><span></span></button>
+        <details class="options" hidden>
+          <summary class="icon-btn" aria-label="Moderate kudos"><svg aria-hidden="true"><use href="#i-more"/></svg></summary>
+          <div class="popup">
+            <button data-action="hide">Hide post</button>
+            <button data-action="restore">Restore post</button>
+            <button class="danger-text" data-action="delete">Delete permanently</button>
+          </div>
+        </details>
+      </footer>
+    </article>
+  </template>
+
+  <dialog id="composer" aria-labelledby="composer-title">
+    <form id="post-form">
+      <div class="dialog-head"><h2 id="composer-title">Give kudos</h2>
+        <button type="button" data-close class="icon-btn" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <label for="search">To</label>
+      <div class="chooser">
+        <div class="search-wrap">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="search" placeholder="Find a colleague" role="combobox" aria-expanded="false" aria-controls="people" aria-autocomplete="list" autocomplete="off" autofocus>
+        </div>
+        <div id="people" role="listbox" aria-label="Colleagues" hidden></div>
+        <div id="chosen" hidden>
+          <img class="avatar" alt=""><span></span>
+          <button class="icon-btn" type="button" id="remove" aria-label="Change colleague"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+      </div>
+      <div class="label-row"><label for="message">Your message</label><span id="counter">0 / 500</span></div>
+      <textarea id="message" rows="4" placeholder="What did they do that made a difference?" aria-describedby="counter" required></textarea>
+      <fieldset><legend>Pick a sticker</legend><div id="badges"></div></fieldset>
+      <p id="post-error" class="error" role="alert"></p>
+      <div class="form-actions">
+        <button class="btn plain" type="button" data-close>Cancel</button>
+        <button id="submit-post" class="btn dark">Send kudos <svg aria-hidden="true"><use href="#i-send"/></svg></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="moderator" aria-labelledby="moderator-title">
+    <form id="moderate-form">
+      <h2 id="moderator-title"></h2>
+      <p id="action-explanation"></p>
+      <div id="reason-field"><label for="reason">Private reason</label>
+        <textarea id="reason" placeholder="Why should this post be hidden?" rows="3"></textarea>
+      </div>
+      <p id="moderation-error" class="error" role="alert"></p>
+      <div class="form-actions">
+        <button type="button" class="btn secondary" data-close autofocus>Cancel</button>
+        <button id="confirm" class="btn dark"></button>
+      </div>
+    </form>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

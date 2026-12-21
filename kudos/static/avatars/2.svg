@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <title>Priya Shah</title>
+  <clipPath id="portrait"><circle cx="50" cy="50" r="50"/></clipPath>
+  <g clip-path="url(#portrait)" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="50" cy="50" r="50" fill="#ffd5c2"/>
+  <path fill="#232035" d="M30 84C13 85 10 71 17 55C20 47 15 34 23 22C32 7 54 3 67 14C83 23 78 44 84 57Q93 79 72 85Z"/><path fill="none" stroke="#3e3450" stroke-width="2.5" d="M21 56Q14 74 25 76M76 52Q85 68 78 75"/>
+  <path fill="#d84064" d="M8 106Q11 84 30 80L43 77H57L70 80Q89 84 92 106Z"/>
+  <path fill="#c47b52" d="M40 61H60V79Q58 87 50 87Q42 87 40 79Z"/>
+  <path fill="#aa5940" d="M40 64H60V75Q52 80 40 78Z"/>
+  <path opacity=".19" fill="none" stroke="#282036" stroke-width="5" d="M38 79C40 93 60 93 62 79"/>
+  <path fill="none" stroke="#d84064" stroke-width="4" d="M38 78C40 92 60 92 62 78"/>
+  <path fill="none" stroke="#ffcc50" stroke-width="1.7" d="M37 78Q40 91 50 92Q60 91 63 78"/>
+  <circle cx="50" cy="92" r="2.3" fill="#ffcc50"/>
+  <ellipse cx="26" cy="51" rx="6" ry="7.6" fill="#c47b52"/><g transform="translate(100 0) scale(-1 1)"><ellipse cx="26" cy="51" rx="6" ry="7.6" fill="#c47b52"/></g>
+  <path fill="none" stroke="#8c4637" stroke-width="1.9" d="M23.7 49.5Q26.5 47.4 28.5 53"/><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="#8c4637" stroke-width="1.9" d="M23.7 49.5Q26.5 47.4 28.5 53"/></g>
+  <path fill="#c47b52" d="M26 37C26 23 36 16 50 16C64 16 74 23 74 37L73 51C73 64 59 75 50 75S27 64 27 51Z"/>
+  <ellipse cx="34.5" cy="56" rx="4.6" ry="2.6" fill="#c6634a"/><g transform="translate(100 0) scale(-1 1)"><ellipse cx="34.5" cy="56" rx="4.6" ry="2.6" fill="#c6634a"/></g>
+  <path fill="none" stroke="#232035" stroke-width="2.3" d="M33.4 41.2Q37.8 37.6 43.2 40.1"/><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="#232035" stroke-width="2.3" d="M33.4 41.2Q37.8 37.6 43.2 40.1"/></g>
+  <ellipse cx="39" cy="48" rx="2.45" ry="3.35" fill="#251b2b"/><path fill="none" stroke="#282036" stroke-width="1.6" d="M35.5 45Q36.2 46.8 39 46"/><circle cx="39.7" cy="47.1" r="0.7" fill="#fff9ed"/><g transform="translate(100 0) scale(-1 1)"><ellipse cx="39" cy="48" rx="2.45" ry="3.35" fill="#251b2b"/><path fill="none" stroke="#282036" stroke-width="1.6" d="M35.5 45Q36.2 46.8 39 46"/><circle cx="39.7" cy="47.1" r="0.7" fill="#fff9ed"/></g>
+  <path fill="none" stroke="#8c4637" stroke-width="1.85" d="M49.7 49.5L48.1 54Q48 55.2 51.2 55.2"/>
+  <path fill="#732f3d" d="M41.7 59.2Q50 60.5 58.3 59.2C57 69.5 43 69.5 41.7 59.2"/>
+  <path fill="#fff9ed" d="M42.4 59.25Q50 60.4 57.6 59.25Q57 62.75 50 62.75T42.4 59.25"/>
+  <path fill="#ee7b87" d="M46.2 65.8Q50 63.4 53.8 65.8Q50 68.2 46.2 65.8"/>
+  <path fill="#232035" d="M24 49C14 32 29 7 51 10Q64 9 64 16Q79 18 76 46L73 46Q69 31 61 25C49 38 33 30 26 46L25 57Z"/><path fill="#41344c" d="M27 33C32 19 53 11 59 18C47 16 38 28 27 33Z"/><path fill="none" stroke="#41344c" stroke-width="2.7" d="M66 21Q72 25 73 32"/>
+  <circle cx="24" cy="61.3" r="4.05" fill="none" stroke="#ffcc50" stroke-width="2.2"/><g transform="translate(100 0) scale(-1 1)"><circle cx="24" cy="61.3" r="4.05" fill="none" stroke="#ffcc50" stroke-width="2.2"/></g>
+  </g>
+</svg>

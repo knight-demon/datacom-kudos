@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <title>Hannah Kim</title>
+  <clipPath id="portrait"><circle cx="50" cy="50" r="50"/></clipPath>
+  <g clip-path="url(#portrait)" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="50" cy="50" r="50" fill="#cfefde"/>
+  <path fill="#232035" d="M25 38Q21 72 14 83Q35 96 45 74L67 74Q81 86 82 70Q74 58 75 37C76 5 21 6 25 38"/><path fill="none" stroke="#484057" stroke-width="2.7" d="M25 57Q24 72 19 77M75 60Q78 68 73 73"/>
+  <path fill="#fa6846" d="M8 106Q11 84 30 80L43 77H57L70 80Q89 84 92 106Z"/>
+  <path fill="#ffdab6" d="M40 61H60V79Q58 87 50 87Q42 87 40 79Z"/>
+  <path fill="#f0a986" d="M40 64H60V75Q52 80 40 78Z"/>
+  <path fill="none" stroke="#fff9ee" stroke-width="3" d="M37 79C38 95 62 95 63 79"/>
+  <ellipse cx="26" cy="51" rx="6" ry="7.6" fill="#ffdab6"/><g transform="translate(100 0) scale(-1 1)"><ellipse cx="26" cy="51" rx="6" ry="7.6" fill="#ffdab6"/></g>
+  <path fill="none" stroke="#db8765" stroke-width="1.9" d="M23.7 49.5Q26.5 47.4 28.5 53"/><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="#db8765" stroke-width="1.9" d="M23.7 49.5Q26.5 47.4 28.5 53"/></g>
+  <path fill="#ffdab6" d="M26 37C26 23 36 16 50 16C64 16 74 23 74 37L73 51C73 64 59 75 50 75S27 64 27 51Z"/>
+  <ellipse cx="34.5" cy="56" rx="4.6" ry="2.6" fill="#ffac94"/><g transform="translate(100 0) scale(-1 1)"><ellipse cx="34.5" cy="56" rx="4.6" ry="2.6" fill="#ffac94"/></g>
+  <path fill="none" stroke="#232035" stroke-width="2.3" d="M33.4 41.2Q37.8 37.6 43.2 40.1"/><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="#232035" stroke-width="2.3" d="M33.4 41.2Q37.8 37.6 43.2 40.1"/></g>
+  <path fill="none" stroke="#282036" stroke-width="2.65" d="M35.1 49.4Q38.8 43.7 42.5 49.2"/><g transform="translate(100 0) scale(-1 1)"><path fill="none" stroke="#282036" stroke-width="2.65" d="M35.1 49.4Q38.8 43.7 42.5 49.2"/></g>
+  <path fill="none" stroke="#db8765" stroke-width="1.85" d="M49.7 49.5L48.1 54Q48 55.2 51.2 55.2"/>
+  <path fill="#732f3d" d="M41.7 59.2Q50 60.5 58.3 59.2C57 69.5 43 69.5 41.7 59.2"/>
+  <path fill="#fff9ed" d="M42.4 59.25Q50 60.4 57.6 59.25Q57 62.75 50 62.75T42.4 59.25"/>
+  <path fill="#ee7b87" d="M46.2 65.8Q50 63.4 53.8 65.8Q50 68.2 46.2 65.8"/>
+  <path fill="#232035" d="M30 13C13 21 18 51 24 60L28 48Q32 37 39 34Q49 31 52 22Q58 34 68 35L74 53Q87 13 56 10Q52 9 49 13Q44 8 30 13Z"/><path fill="#453d56" d="M25 38Q23 19 46 17Q29 23 25 38M58 16Q72 16 74 35Q68 21 58 16"/><path fill="none" stroke="#232035" stroke-width="2.5" d="M34 31Q23 43 29 57M66 32Q75 41 72 56"/>
+  <circle cx="25" cy="57.9" r="1.8" fill="#ffcc50"/><ellipse cx="25" cy="63" rx="2.55" ry="3.3" fill="#ffcc50"/><g transform="translate(100 0) scale(-1 1)"><circle cx="25" cy="57.9" r="1.8" fill="#ffcc50"/><ellipse cx="25" cy="63" rx="2.55" ry="3.3" fill="#ffcc50"/></g>
+  </g>
+</svg>

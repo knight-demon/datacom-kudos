@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 238" fill="none">
+ <g stroke="#24212a" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A loose trail behind the letter. -->
+  <path d="M3 173c49 14 93-14 86-35-3-12-24-8-22 8 2 18 28 39 86 20M380 46c18-14 30-12 51-3 18 8 44 6 55-17" stroke-width="2.4" stroke-dasharray="6 9"/>
+  <path d="M81 87l-16 4m27-13L78 63m26 7-4-19M394 162l20 7m-27 7 10 13M209 25l-5-16m-9 22-14-8" stroke-width="3.6"/>
+  <path d="M38 46q25-17 13-30l11-2q15 21-15 41Z" stroke-width="2.4" fill="#ff8669"/>
+  <path d="M442 114q22 4 25 25l-11 5q-1-20-23-21Z" stroke-width="2.4" fill="#ffe054"/>
+  <path d="M135 190q-11 17-25 12l-3 10q17 8 35-15Z" stroke-width="2.4" fill="#74c9a3"/>
+  <path d="M388 6l9 5-9 16-9-5Z" stroke-width="2.2" fill="#ff926e"/>
+  <path d="M52 186l4 12 11 4-11 4-4 12-4-12-11-4 11-4Zm408-129 4 15 13 5-13 5-4 15-4-15-13-5 13-5ZM143 13l4 13 12 4-12 4-4 13-4-13-12-4 12-4Z" fill="#fffdf4" stroke-width="2.6"/>
+  <circle cx="24" cy="116" r="5" fill="#f8ca43" stroke-width="2"/>
+  <circle cx="414" cy="103" r="4" fill="#9c89f1" stroke-width="2"/>
+  <circle cx="177" cy="70" r="5" fill="#ff8a76" stroke-width="2"/>
+  <!-- Open envelope, inset shadow, paper folds. -->
+  <g transform="rotate(-10 260 142)" stroke-width="3.5">
+   <path d="M156 101l100-64q8-5 16 0l100 64v106q0 12-14 12H165q-12 0-12-12V107Z" fill="#26222e"/>
+   <path d="M149 96l100-64q8-5 16 0l100 64v105q0 12-14 12H158q-12 0-12-12V102Z" fill="#f9e7c8"/>
+   <path d="M148 97l97 69q11 8 22 0l96-69" fill="#e2c095"/>
+   <path d="M193 115V65q0-8 8-8h139q9 0 9 9v57l-87 58Z" fill="#fffcf5" transform="rotate(19 277 95)"/>
+   <g transform="rotate(15 272 82)">
+    <path d="M267 143C238 122 196 96 196 62c0-41 49-51 71-18 22-33 71-23 71 18 0 34-42 60-71 81Z" fill="#ff765f"/>
+    <path d="M209 58q5-17 22-17" stroke="#ffbaa9" stroke-width="6"/>
+    <path d="M249 69v9m35-9v9" stroke-width="6"/>
+    <path d="M253 88q13 17 27 0" stroke-width="4"/>
+    <path d="M227 80h8m63 0h8" stroke="#f14f4a" stroke-width="7"/>
+   </g>
+   <path d="M147 99l103 66q6 4 12 0l102-66v103q0 11-12 11H158q-11 0-11-11Z" fill="#fffdf6"/>
+   <path d="M148 207l96-66q12-8 24 0l94 66" fill="#fffdf6"/>
+   <path d="M164 207l82-56q10-7 20 0l81 56" stroke="#edd7b2" stroke-width="5"/>
+  </g>
+  <!-- A smiling star floats in front of the letter. -->
+  <g transform="rotate(14 360 145)" stroke-width="3.5">
+   <path d="M366 87q5-9 10 0l15 32 35 5q10 1 3 9l-25 25 6 35q2 10-7 5l-32-16-31 16q-10 5-8-5l6-35-25-25q-7-8 3-9l35-5Z" fill="#24212a" transform="translate(2 4)"/>
+   <path d="M366 87q5-9 10 0l15 32 35 5q10 1 3 9l-25 25 6 35q2 10-7 5l-32-16-31 16q-10 5-8-5l6-35-25-25q-7-8 3-9l35-5Z" fill="#ffce45"/>
+   <path d="M356 141q5-8 10 0m12 0q5-8 10 0m-26 10q10 13 20 0"/>
+  </g>
+  <path d="M120 116l5 14 13 5-13 5-5 14-5-14-13-5 13-5Z" fill="#ffdc4c" stroke-width="2.8"/>
+ </g>
+</svg>
