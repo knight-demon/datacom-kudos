@@ -4,6 +4,8 @@
 
 Datacom graduate developer simulation · Internal employee portal
 
+**Public repository** · <https://github.com/knight-demon/datacom-kudos>
+
 ## Scope and design review
 
 > Create a feature for our internal web app that allows users to give 'kudos' to their colleagues. A user should be able to select another user from a list, write a short message of appreciation, and submit it. There should also be a public feed on the main dashboard where all recently submitted kudos are visible.

@@ -2,7 +2,7 @@
 
 An employee recognition wall built for the Datacom graduate developer simulation. Colleagues send short thank-you notes, add stickers and react with hearts. Administrators can hide, restore or permanently delete a post.
 
-[Read the approved requirements and technical design](SPECIFICATION.md)
+[Public repository](https://github.com/knight-demon/datacom-kudos) · [Approved requirements and technical design](SPECIFICATION.md)
 
 ![The team wall with six illustrated employee thank-you cards](docs/dashboard.png)
 
