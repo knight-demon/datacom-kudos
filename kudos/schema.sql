@@ -41,7 +41,15 @@ CREATE TABLE IF NOT EXISTS kudos (
 CREATE INDEX IF NOT EXISTS kudos_feed ON kudos(is_visible, id DESC);
 CREATE INDEX IF NOT EXISTS kudos_sent ON kudos(sender_id, is_visible, id DESC);
 CREATE INDEX IF NOT EXISTS kudos_received ON kudos(recipient_id, is_visible, id DESC);
-CREATE INDEX IF NOT EXISTS kudos_activity ON kudos(sender_id, created_at);
+
+-- An administrator deleting a post must not reset the sender's limits.
+CREATE TABLE IF NOT EXISTS submission_window (
+    sender_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    fingerprint BLOB NOT NULL,
+    expires_at INTEGER NOT NULL,
+    PRIMARY KEY (sender_id, fingerprint)
+);
+CREATE INDEX IF NOT EXISTS submission_expiry ON submission_window(expires_at);
 
 CREATE TABLE IF NOT EXISTS hearts (
     kudos_id INTEGER NOT NULL REFERENCES kudos(id) ON DELETE CASCADE,

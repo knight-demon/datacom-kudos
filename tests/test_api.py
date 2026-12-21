@@ -8,6 +8,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Barrier
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
@@ -197,20 +198,38 @@ class KudosAPI(unittest.TestCase):
 
     def test_duplicate_window_and_rolling_limit(self):
         ada, cam = self.client("ada"), self.client("cam")
-        first = self.post(ada, "Thanks")
-        self.api(
-            ada, "POST", "/api/kudos", 409, recipient_id=self.ben, message=" Thanks ", badge="bolt"
-        )
-        self.post(ada, "Thanks", recipient_id=self.admin, badge="heart")
-        for badge in ("rocket", "flower", "trophy"):
-            self.post(ada, f"Great {badge}", badge=badge)
-        self.api(ada, "POST", "/api/kudos", 429, recipient_id=self.ben, message="Sixth")
-        self.post(cam, "Thanks", badge="bolt")
-        # Age just one post out of both checks, without waiting a minute.
-        with self.db:
-            self.db.execute("UPDATE kudos SET created_at = created_at - 61 WHERE id = ?", (first,))
-        self.post(ada, "Thanks")
-        self.assertEqual(len(self.feed(ada, "sent")), 6)
+        now = int(time.time())
+        with patch("kudos.posts.time.time", return_value=now) as clock:
+            self.post(ada, "Thanks")
+            clock.return_value = now + 1
+            self.api(
+                ada, "POST", "/api/kudos", 409,
+                recipient_id=self.ben, message=" Thanks ", badge="bolt",
+            )
+            self.post(ada, "Thanks", recipient_id=self.admin, badge="heart")
+            for badge in ("rocket", "flower", "trophy"):
+                self.post(ada, f"Great {badge}", badge=badge)
+            self.post(cam, "Thanks")
+            self.api(ada, "POST", "/api/kudos", 429, recipient_id=self.ben, message="Sixth")
+            # Only the first submission has expired at this point.
+            clock.return_value = now + 60
+            self.post(ada, "Thanks")
+            self.api(ada, "POST", "/api/kudos", 429, recipient_id=self.ben, message="Seventh")
+            self.assertEqual(len(self.feed(ada, "sent")), 6)
+
+    def test_deletion_does_not_reset_posting_limits(self):
+        ada, admin = self.client("ada"), self.client("cam")
+        now = int(time.time())
+        with patch("kudos.posts.time.time", return_value=now) as clock:
+            first = self.post(ada, "Original")
+            for i in range(4):
+                self.post(ada, f"Thanks {i}")
+            self.api(admin, "DELETE", f"/api/kudos/{first}", 204)
+            clock.return_value = now + 59
+            self.api(ada, "POST", "/api/kudos", 429, recipient_id=self.ben, message="Sixth")
+            self.api(ada, "POST", "/api/kudos", 409, recipient_id=self.ben, message="Original")
+            clock.return_value = now + 60
+            self.post(ada, "Original")
 
     def test_simultaneous_duplicate_submissions_create_one_post(self):
         ada, retry = self.client("ada"), self.client()

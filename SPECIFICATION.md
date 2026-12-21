@@ -1,6 +1,6 @@
 # Kudos System Specification
 
-**Version 1.0 · Approved for implementation**
+**Version 1.1 · Approved for implementation**
 
 Datacom graduate developer simulation · Internal employee portal
 
@@ -13,6 +13,8 @@ Datacom graduate developer simulation · Internal employee portal
 Here, *public* means visible to every signed-in employee. Only the project source and fictional demo data belong in the public repository.
 
 The initial draft covered choosing a colleague, composing a message and reading recent posts. Reviewing the feed exposed a gap. An inappropriate post would remain visible unless someone edited the database. Version 1.0 adds an administrator story, a visibility flag, private moderation notes, a way to reverse a mistaken hide and a separate confirmation for permanent deletion. The server must apply visibility to every feed, including a user's own posts.
+
+Version 1.1 clarifies R4. Hiding or deleting a post must preserve both posting limits for the remainder of the minute.
 
 **Approval decision.** The architecture review accepted R1–R8 and the implementation plan below. The revised visibility rules, recovery path and administrator-only deletion are release requirements.
 
@@ -47,6 +49,7 @@ A same-origin FastAPI application serves HTML, CSS, JavaScript and a JSON API. S
 | `sessions` | `token_hash TEXT PRIMARY KEY`, `user_id INTEGER` → users, `expires_at INTEGER`. Only the browser receives the random session token. |
 | `kudos` | `id INTEGER PRIMARY KEY AUTOINCREMENT`, `sender_id INTEGER` and `recipient_id INTEGER` → users, `message TEXT`, `badge TEXT`, `created_at INTEGER`, **`is_visible BOOLEAN NOT NULL DEFAULT TRUE`**, nullable `moderated_by INTEGER` → users, `moderated_at INTEGER`, `reason_for_moderation TEXT`. Constrain the message length and prohibit self-recognition. |
 | `hearts` | Composite primary key `(kudos_id, user_id)`. Both columns reference their parent rows. Deleting a post cascades to its hearts. |
+| `submission_window` | `sender_id INTEGER` → users and `fingerprint BLOB` form the primary key. The fingerprint identifies a recipient and trimmed message without storing the text. `expires_at INTEGER` ends the limit after 60 seconds. Remove expired entries on the next successful submission. |
 | `moderation_log` | `id INTEGER PRIMARY KEY`, `kudos_id INTEGER`, `actor_id INTEGER` → users, `action TEXT` (hide, restore or delete), `created_at INTEGER`. The numeric post reference survives deletion and cannot be reused. Exclude the message and free-text reason. |
 
 Hide sets visibility to false and records the actor, time and reason. Restore sets it to true and clears the private fields. Each change and its audit event commit together. Serialize write checks and inserts so concurrent retries cannot bypass duplicate protection.

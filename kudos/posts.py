@@ -1,5 +1,6 @@
 """Create and page kudos, set hearts and perform audited moderation."""
 
+import hashlib
 import logging
 import time
 from typing import Annotated, Literal
@@ -118,10 +119,12 @@ def create_post(data: NewPost, user: Member, db: Database):
         raise HTTPException(422, "Choose another active colleague.")
     now = int(time.time())
     # BEGIN IMMEDIATE in current_user serializes this check with the insert.
+    db.execute("DELETE FROM submission_window WHERE expires_at <= ?", (now,))
+    fingerprint = hashlib.sha256(f"{data.recipient_id}:{data.message}".encode()).digest()
     recent = db.execute(
-        """SELECT COUNT(*) AS total, MAX(recipient_id = ? AND message = ?) AS duplicate
-           FROM kudos WHERE sender_id = ? AND created_at > ?""",
-        (data.recipient_id, data.message, uid, now - 60),
+        """SELECT COUNT(*) AS total, MAX(fingerprint = ?) AS duplicate
+           FROM submission_window WHERE sender_id = ?""",
+        (fingerprint, uid),
     ).fetchone()
     if recent["duplicate"]:
         raise HTTPException(409, "You already sent this message in the past minute.")
@@ -131,6 +134,10 @@ def create_post(data: NewPost, user: Member, db: Database):
         """INSERT INTO kudos (sender_id, recipient_id, message, badge, created_at)
            VALUES (?, ?, ?, ?, ?)""",
         (uid, data.recipient_id, data.message, data.badge, now),
+    )
+    db.execute(
+        "INSERT INTO submission_window (sender_id, fingerprint, expires_at) VALUES (?, ?, ?)",
+        (uid, fingerprint, now + 60),
     )
     return {"id": post.lastrowid}
 
